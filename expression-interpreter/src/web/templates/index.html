@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intérprete de Expresiones</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Intérprete Extensible de Expresiones</h1>
+            <p class="subtitle">Matemáticas y Lógica con Soporte para Plugins</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Panel de Entrada -->
+            <div class="panel">
+                <h2>📝 Expresión</h2>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="expression" 
+                        placeholder="Ej: 2 + 3 * sin(pi/4)"
+                        autocomplete="off"
+                    >
+                    <button id="evaluateBtn" class="btn-primary">Evaluar</button>
+                </div>
+                <div id="exampleHints" class="hints">
+                    <strong>Ejemplos:</strong>
+                    <ul>
+                        <li><code>2 + 3 * 4</code></li>
+                        <li><code>sin(pi/2) + cos(0)</code></li>
+                        <li><code>sqrt(16) ** 2</code></li>
+                        <li><code>max(5, 10, 3)</code></li>
+                        <li><code>x = 5; x * 2</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Panel de Resultado -->
+            <div class="panel">
+                <h2>📊 Resultado</h2>
+                <div id="resultContainer" class="result-container">
+                    <p class="placeholder">Introduce una expresión...</p>
+                </div>
+                <div id="errorContainer" class="error-container" style="display: none;"></div>
+            </div>
+
+            <!-- Panel de Variables -->
+            <div class="panel">
+                <h2>📦 Variables</h2>
+                <div class="input-group">
+                    <input type="text" id="varName" placeholder="Nombre">
+                    <input type="number" id="varValue" placeholder="Valor" step="any">
+                    <button id="setVarBtn" class="btn-small">Asignar</button>
+                </div>
+                <div id="variablesList" class="list-container">
+                    <p class="placeholder">Sin variables personalizadas</p>
+                </div>
+            </div>
+
+            <!-- Panel de Funciones -->
+            <div class="panel">
+                <h2>⚙️ Funciones Disponibles</h2>
+                <button id="refreshFunctionsBtn" class="btn-small">Actualizar</button>
+                <div id="functionsList" class="list-container scroll">
+                    <p class="placeholder">Cargando...</p>
+                </div>
+            </div>
+
+            <!-- Panel de AST -->
+            <div class="panel full-width">
+                <h2>🌳 Árbol Sintáctico (AST)</h2>
+                <div class="tabs">
+                    <button class="tab-button active" data-tab="ast-text">Textual</button>
+                    <button class="tab-button" data-tab="ast-dot">DOT</button>
+                </div>
+                
+                <div id="ast-text" class="tab-content active">
+                    <pre id="astTextContainer" class="code-block"><code>Introduce una expresión...</code></pre>
+                </div>
+                
+                <div id="ast-dot" class="tab-content">
+                    <pre id="astDotContainer" class="code-block"><code>Introduce una expresión...</code></pre>
+                </div>
+            </div>
+
+            <!-- Panel de Plugins -->
+            <div class="panel full-width">
+                <h2>🔌 Plugins Cargados</h2>
+                <button id="refreshPluginsBtn" class="btn-small">Actualizar</button>
+                <div id="pluginsList" class="list-container">
+                    <p class="placeholder">Cargando...</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Expression Interpreter | <a href="https://github.com">GitHub</a> | <a href="/docs">Documentación</a></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
